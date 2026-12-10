@@ -1,0 +1,126 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NameKey - page de test</title>
+<style>
+body{font-family:sans-serif;margin:10px;font-size:16px;line-height:1.35;max-width:640px}
+h1{font-size:19px;margin:6px 0 2px}
+h2{font-size:17px;margin:18px 0 4px;border-top:1px solid #bbb;padding-top:10px}
+p{margin:4px 0}
+button,a.btn{font-size:16px;padding:12px 8px;margin:5px 0;width:100%;box-sizing:border-box;text-align:center;display:block;background:#eeeeee;color:#000;border:1px solid #888;border-radius:6px;text-decoration:none}
+.r{background:#f2f2f2;padding:7px;font-size:15px;margin:5px 0;border-radius:4px;border-left:4px solid #999}
+#fs{background:#222244;color:#fff;padding:30px 20px;font-size:20px;text-align:center}
+video,img.thumb{width:100%;max-height:280px;background:#000;margin-top:6px;border-radius:4px}
+input{font-size:16px;padding:10px;width:100%;box-sizing:border-box;margin:4px 0}
+.note{font-size:14px;color:#555}
+</style></head><body>
+<h1>Page de test NameKey</h1>
+<p class="note">Appuyez sur un bouton et lisez la ligne grise qui appara&icirc;t sous le bouton.</p>
+
+<h2>1. Fichier et photo (test 5)</h2>
+<button onclick="document.getElementById('f1').click()">CHOISIR UN FICHIER</button>
+<input id="f1" type="file" style="display:none" onchange="res('r1','FICHIER',this)">
+<p class="r" id="r1">FICHIER : aucun</p>
+<button onclick="document.getElementById('f2').click()">PRENDRE UNE PHOTO</button>
+<input id="f2" type="file" accept="image/*" capture="environment" style="display:none" onchange="res('r2','PHOTO',this)">
+<p class="r" id="r2">PHOTO : aucun</p>
+<div id="pv"></div>
+
+<h2>2. Cam&eacute;ra dans la page, photo d'une carte (test 4)</h2>
+<button onclick="camStart()">OUVRIR LA CAMERA DANS LA PAGE</button>
+<video id="vid" playsinline autoplay muted style="display:none"></video>
+<button id="snap" onclick="camSnap()" style="display:none">PRENDRE LA PHOTO</button>
+<p class="r" id="r7">CARTE : aucun</p>
+<div id="pv2"></div>
+
+<h2>3. Fen&ecirc;tres de dialogue (test 6)</h2>
+<button onclick="alert('Ceci est une fenetre alerte')">FENETRE ALERTE</button>
+<button onclick="document.getElementById('r3').textContent='CONFIRMER : '+confirm('Confirmez-vous ?')">FENETRE CONFIRMER</button>
+<button onclick="document.getElementById('r4').textContent='TEXTE : '+prompt('Votre texte','essai')">FENETRE TEXTE</button>
+<p class="r" id="r3">CONFIRMER : aucun</p>
+<p class="r" id="r4">TEXTE : aucun</p>
+
+<h2>4. Fen&ecirc;tre qui s'ouvre (test 7)</h2>
+<button onclick="window.open('https://example.com','_blank')">NOUVELLE FENETRE</button>
+
+<h2>5. T&eacute;l&eacute;chargement (test 8)</h2>
+<a class="btn" href="test-namekey.zip" download>TELECHARGER UN FICHIER</a>
+
+<h2>6. Vid&eacute;o en plein &eacute;cran (test 9)</h2>
+<video id="vv" playsinline muted controls style="display:none"></video>
+<button onclick="playFull()">LANCER LA VIDEO EN PLEIN ECRAN</button>
+<p class="r" id="r8">VIDEO : aucune</p>
+
+<h2>7. Position (test 14)</h2>
+<button onclick="geo()">MA POSITION</button>
+<p class="r" id="r5">POSITION : aucun</p>
+
+<h2>8. Cam&eacute;ra et micro demand&eacute;s par la page (test 15)</h2>
+<button onclick="av()">CAMERA ET MICRO</button>
+<p class="r" id="r6">CAMERA : aucun</p>
+
+<h2>9. Remplissage automatique (test 16)</h2>
+<p class="note">Appuyez dans le premier champ : le t&eacute;l&eacute;phone doit proposer un identifiant enregistr&eacute;. Rien n'est envoy&eacute; ni gard&eacute; par cette page.</p>
+<form onsubmit="return verif()">
+<input id="au" name="username" autocomplete="username" type="text" placeholder="identifiant">
+<input id="ap" name="password" autocomplete="current-password" type="password" placeholder="mot de passe">
+<input id="ao" name="otp" autocomplete="one-time-code" inputmode="numeric" type="text" placeholder="code &agrave; usage unique">
+<button type="submit">VERIFIER</button>
+</form>
+<p class="r" id="r9">REMPLI : aucun</p>
+
+<script>
+function res(id,label,inp){
+  var o=document.getElementById(id);
+  if(!inp.files||inp.files.length===0){o.textContent=label+' : aucun';return}
+  var f=inp.files[0];
+  o.textContent=label+' : '+inp.files.length+' ('+(f.name||'?')+', '+Math.round((f.size||0)/1024)+' Ko)';
+  if(f.type&&f.type.indexOf('image')===0){
+    var u=URL.createObjectURL(f);var im=document.createElement('img');im.className='thumb';im.src=u;
+    var box=document.getElementById(id==='r2'?'pv':'pv');box.innerHTML='';box.appendChild(im);
+  }
+}
+function geo(){var o=document.getElementById('r5');o.textContent='POSITION : demandee';
+  try{navigator.geolocation.getCurrentPosition(function(p){o.textContent='POSITION : ok'},function(e){o.textContent='POSITION : erreur '+e.code},{timeout:20000})}catch(e){o.textContent='POSITION : erreur'}}
+function av(){var o=document.getElementById('r6');o.textContent='CAMERA : demandee';
+  try{navigator.mediaDevices.getUserMedia({video:true,audio:true}).then(function(s){o.textContent='CAMERA : ok';s.getTracks().forEach(function(t){t.stop()})}).catch(function(e){o.textContent='CAMERA : erreur '+e.name})}catch(e){o.textContent='CAMERA : erreur'}}
+var stream=null;
+function camStart(){
+  var o=document.getElementById('r7');o.textContent='CARTE : camera demandee';
+  try{navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}}).then(function(s){
+    stream=s;var v=document.getElementById('vid');v.srcObject=s;v.style.display='block';v.play();
+    document.getElementById('snap').style.display='block';o.textContent='CARTE : camera ouverte, cadrez puis PRENDRE LA PHOTO';
+  }).catch(function(e){o.textContent='CARTE : erreur camera '+e.name})}catch(e){o.textContent='CARTE : erreur camera'}
+}
+function camSnap(){
+  var v=document.getElementById('vid'),o=document.getElementById('r7');
+  try{
+    var c=document.createElement('canvas');c.width=v.videoWidth||640;c.height=v.videoHeight||480;
+    c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+    var im=document.createElement('img');im.className='thumb';im.src=c.toDataURL('image/jpeg',0.8);
+    var box=document.getElementById('pv2');box.innerHTML='';box.appendChild(im);
+    o.textContent='CARTE : photo prise ('+c.width+' x '+c.height+')';
+    if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}
+    document.getElementById('vid').style.display='none';document.getElementById('snap').style.display='none';
+  }catch(e){o.textContent='CARTE : erreur photo'}
+}
+function playFull(){
+  var v=document.getElementById('vv'),o=document.getElementById('r8');
+  try{
+    if(!v.srcObject){
+      var c=document.createElement('canvas');c.width=320;c.height=180;var g=c.getContext('2d');var n=0;
+      setInterval(function(){n++;g.fillStyle=n%2?'#1b5e20':'#0d47a1';g.fillRect(0,0,320,180);
+        g.fillStyle='#fff';g.font='28px sans-serif';g.fillText('NameKey '+n,20,100)},100);
+      if(c.captureStream){v.srcObject=c.captureStream(10)}else{o.textContent='VIDEO : non disponible';return}
+    }
+    v.style.display='block';v.play();
+    var p=v.requestFullscreen?v.requestFullscreen():(v.webkitEnterFullscreen?v.webkitEnterFullscreen():null);
+    if(p&&p.then){p.then(function(){o.textContent='VIDEO : plein ecran'}).catch(function(){o.textContent='VIDEO : plein ecran refuse'})}
+    else o.textContent='VIDEO : plein ecran';
+  }catch(e){o.textContent='VIDEO : erreur'}
+}
+function verif(){
+  var a=document.getElementById('au').value,p=document.getElementById('ap').value,c=document.getElementById('ao').value;
+  document.getElementById('r9').textContent='REMPLI : identifiant='+(a?'oui':'non')+', mot de passe='+(p?'oui':'non')+', code='+(c?'oui':'non');
+  return false;
+}
+</script></body></html>
