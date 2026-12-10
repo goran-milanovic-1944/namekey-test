@@ -1,0 +1,11 @@
+{
+ "versionCode": 42,
+ "minVersion": 41,
+ "apk": "https://drive.usercontent.google.com/download?id=1DcXl83GoM0vND-HCamx9Sg-DqdD_YuvR&export=download&confirm=t",
+ "sha256": "38ea66c24e9a3ad1ad773083a4fdbeb6b3b35ca1dee7c435130b9a63c06bfd5a",
+ "size": 779761,
+ "notes": {
+  "fr": "Mise a jour integree : NameKey verifie la version au demarrage et par le menu, telecharge l'APK officiel, controle son empreinte SHA-256 puis ouvre l'installateur du telephone. Inclut la correction camera de la version precedente.",
+  "en": "Built-in updates: NameKey checks the version at launch and from the menu, downloads the official APK, verifies its SHA-256 then opens the phone's installer. Includes the previous version's camera fix."
+ }
+}
