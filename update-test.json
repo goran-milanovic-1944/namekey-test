@@ -1,0 +1,11 @@
+{
+ "versionCode": 43,
+ "minVersion": 41,
+ "apk": "https://goran-milanovic-1944.github.io/namekey-test/NameKey-vc43-test.apk",
+ "sha256": "9540a968d316d6c3f10b427bc3c4c0e8ecb747ed1dfb23e3ac793b24f9c2d043",
+ "size": 775665,
+ "notes": {
+  "fr": "Essai interne de mise a jour (version 43).",
+  "en": "Internal update test (version 43)."
+ }
+}
